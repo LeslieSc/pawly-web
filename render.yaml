@@ -4,10 +4,19 @@ services:
     runtime: static
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
-    autoDeployTrigger: off
+    # Exige un despliegue manual después de validar la rama.
+    autoDeployTrigger: "off"
     envVars:
+      # Vite incorpora estos valores públicos al compilar el sitio.
       - key: VITE_PREVIEW
-        value: "true"
+        value: "false"
+      - key: VITE_API_URL
+        value: "https://bdpawlyapp.onrender.com/"
+    routes:
+      # React muestra la ficha en la URL de la placa, incluso al abrirla o recargarla.
+      - type: rewrite
+        source: /p/*
+        destination: /index.html
     headers:
       - path: /*
         name: X-Content-Type-Options
@@ -15,3 +24,11 @@ services:
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
+      # Los enlaces de placas no deben aparecer en buscadores.
+      - path: /p/*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      # El identificador de la placa se mantiene fuera de las referencias a otros sitios.
+      - path: /p/*
+        name: Referrer-Policy
+        value: no-referrer

@@ -29,3 +29,23 @@ test('los componentes React escapan texto y conservan etiquetas accesibles', asy
   assert.ok(field.includes('for="nombre"'));
   assert.ok(field.includes('id="nombre"'));
 });
+
+// Aísla las variantes visuales de la ficha sin añadir datos al sitio o a producción.
+test('la ficha muestra solo la foto, los enlaces y el estado de extravío autorizados', async () => {
+  const { DogIdCard } = await server.ssrLoadModule('/src/PublicDogId.jsx');
+  const normal = renderToStaticMarkup(createElement(DogIdCard, {
+    dog: { nombre: 'Prueba <1>', extraviado: false, foto: null, llamada: null, whatsapp: null }
+  }));
+  assert.match(normal, /Prueba &lt;1&gt;/);
+  assert.match(normal, /dog-id-paw/);
+  assert.doesNotMatch(normal, /dog-id-photo|Mascota extraviada|href="tel:|href="https:\/\/wa\.me/);
+
+  const lost = renderToStaticMarkup(createElement(DogIdCard, {
+    dog: { nombre: 'Prueba 2', extraviado: true, foto: 'https://images.example/pawly.png', llamada: null, whatsapp: 'https://wa.me/525500000000' }
+  }));
+  assert.match(lost, /Mascota extraviada/);
+  assert.match(lost, /¡Ayúdame a regresar a casa!/);
+  assert.match(lost, /referrerPolicy="no-referrer"/i);
+  assert.match(lost, /href="https:\/\/wa\.me\/525500000000"/);
+  assert.doesNotMatch(lost, /dog-id-paw|href="tel:/);
+});

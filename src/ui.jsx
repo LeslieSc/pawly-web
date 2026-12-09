@@ -14,6 +14,7 @@ export function Form({ action, onError, children, label, className = '' }) {
   }
   return <form onSubmit={submit} className={className}><fieldset disabled={busy}>{children}<button type="submit" className="primary">{busy ? 'Guardando…' : label}</button></fieldset></form>;
 }
+// Las consultas públicas pueden omitir el aviso de expiración de una sesión.
 export function useQuery(api, query, variables, onError) {
   const key = JSON.stringify(variables || {});
   const [attempt, setAttempt] = useState(0);
@@ -24,7 +25,7 @@ export function useQuery(api, query, variables, onError) {
     api.query(query, JSON.parse(key)).then(data => {
       if (active) setResult({ data, error: null, loading: false });
     }, error => {
-      if (active) { setResult({ data: null, error, loading: false }); if (error.code === 'UNAUTHENTICATED') onError(error); }
+      if (active) { setResult({ data: null, error, loading: false }); if (error.code === 'UNAUTHENTICATED') onError?.(error); }
     });
     return () => { active = false; };
   }, [api, query, key, attempt, onError]);
