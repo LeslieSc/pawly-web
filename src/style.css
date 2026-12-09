@@ -319,3 +319,16 @@ a.profile-option:hover, button.profile-option:hover { background: var(--accent-s
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Documentos legales: pantalla #terminos / #privacidad y diálogo del registro. */
+.legal-document h1 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+.legal-meta { font-size: .9rem; font-weight: 650; }
+.legal-body { margin-top: 22px; line-height: 1.65; overflow-wrap: anywhere; }
+.legal-body p { white-space: pre-line; }
+.legal-note { margin-top: 16px; }
+.legal-note h2 { font-size: 1.2rem; }
+.legal-links { margin-top: 18px; font-size: .92rem; }
+.legal-links a { font-weight: 700; color: var(--accent); text-underline-offset: 3px; }
+.legal-dialog { width: min(760px, calc(100vw - 24px)); max-height: min(88vh, 900px); padding: clamp(18px, 3vw, 30px); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); overflow: auto; overscroll-behavior: contain; }
+.legal-dialog::backdrop { background: rgb(20 24 24 / .55); }
+.legal-dialog-bar { position: sticky; top: calc(-1 * clamp(18px, 3vw, 30px)); display: flex; justify-content: flex-end; margin: calc(-1 * clamp(18px, 3vw, 30px)) calc(-1 * clamp(18px, 3vw, 30px)) 14px; padding: 12px clamp(18px, 3vw, 30px); background: var(--surface); border-bottom: 1px solid var(--border); }

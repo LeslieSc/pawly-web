@@ -88,7 +88,7 @@ export const routePermission = {
   'editar-perfil': 'PERFIL', 'nueva-mascota': 'MASCOTAS', detalle: 'MASCOTAS', placas: 'MASCOTAS', 'nueva-actividad': 'ACTIVIDAD',
 };
 export const accountPages = ['cuenta', 'apariencia', 'seguridad', 'cambiar-contrasena', 'cambiar-correo', 'verificar-correo', 'sesiones', 'notificaciones', 'alertas'];
-export const infoPages = ['acerca', 'ayuda', 'privacidad'];
+export const infoPages = ['acerca', 'ayuda', 'privacidad', 'terminos'];
 
 export function canOpenAccountPage(page, menu) {
   if (accountPages.includes(page) || infoPages.includes(page)) return true;
