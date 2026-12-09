@@ -42,7 +42,7 @@ export default function Home({ session, preview, onUnavailable }) {
     <section className="card home-android" aria-labelledby="home-android-title">
       <div><p className="eyebrow">PawlyApp para Android</p><h2 id="home-android-title">Llévalos contigo.</h2>
         <p>Registra tus paseos con el teléfono, consulta los cuidados de tu mascota y comparte su placa QR desde la app.</p>
-        <a className="button outline" href="https://github.com/LeslieSc/PawlyApp">Conoce la app Android <Icon name="arrow" size={17} /></a>
+        <a className="button outline" href="#ayuda">Cómo usar Pawly <Icon name="arrow" size={17} /></a>
       </div>
       <figure className="android-preview"><img loading="lazy" width="1080" height="2400" src="/assets/android-inicio.webp" alt="Pantalla real de bienvenida de PawlyApp en Android" /></figure>
     </section>

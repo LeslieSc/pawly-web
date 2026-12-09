@@ -48,7 +48,6 @@ export function AccountHome({ session, onLogout }) {
       </Section>
       <Section title="General">
         <ProfileOption icon="message" title="Ayuda" description="Encuentra tus opciones de Cuenta Pawly" href="#ayuda" />
-        <ProfileOption icon="book" title="Términos y condiciones" description="Información de uso" href="#terminos" />
         <ProfileOption icon="paw" title="Acerca de PawlyApp" description="Conoce la aplicación" href="#acerca" />
         <ProfileOption icon="logout" title="Cerrar sesión" description="Revoca la sesión actual en Pawly" action={onLogout} />
       </Section>
