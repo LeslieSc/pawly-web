@@ -18,6 +18,12 @@ test('React renderiza el árbol completo del inicio sin depender de innerHTML', 
     assert.ok(html.includes('Crear cuenta'));
     assert.ok(html.includes('dog-hero.png'));
     assert.ok(html.includes('aria-label="Navegación principal"'));
+    assert.match(html, /href="#ayuda">Cómo usar Pawly/);
+    assert.doesNotMatch(html, /github\.com|href="#terminos"/i);
+    globalThis.location.hash = '#acerca';
+    const about = renderToStaticMarkup(createElement(App));
+    assert.match(about, /href="#razas">Explorar razas/);
+    assert.doesNotMatch(about, /github\.com|href="#terminos"/i);
   } finally { globalThis.location = saved; }
 });
 test('los componentes React escapan texto y conservan etiquetas accesibles', async () => {
