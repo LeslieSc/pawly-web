@@ -36,7 +36,7 @@ export function Footer({ fromPlate = false }) {
   return <footer className="site-footer">
     <div className="footer-inner">
       <div><Brand href={link('inicio')} /><p>Cuidado, actividad y compañía en un solo lugar.</p></div>
-      <nav aria-label="Información de Pawly"><a href={link('acerca')}>Acerca de PawlyApp</a><a href={link('ayuda')}>Ayuda</a><a href={link('privacidad')}>Privacidad</a></nav>
+      <nav aria-label="Información de Pawly"><a href={link('acerca')}>Acerca de PawlyApp</a><a href={link('ayuda')}>Ayuda</a><a href={link('privacidad')}>Privacidad</a><a href={link('terminos')}>Términos y condiciones</a></nav>
     </div>
   </footer>;
 }

@@ -101,7 +101,7 @@ function Pawly() {
   if (authRoutes.includes(page) || needsLogin) return <PublicLayout {...chrome} mainClass="auth-shell">
     {preview ? <Empty title="Servicio no disponible">No se pudo conectar con el servicio. Inténtalo más tarde.</Empty> : <Auth key={page} page={needsLogin ? 'login' : page} api={api} publicApi={publicApi} onLogin={login} onFinished={finishAccountAction} />}
   </PublicLayout>;
-  if (!session) return <PublicLayout {...chrome}><Info page={page} /></PublicLayout>;
+  if (!session) return <PublicLayout {...chrome}><Info page={page} api={publicApi} preview={preview} /></PublicLayout>;
 
   // La autorización de interfaz complementa las verificaciones RBAC que hace el servidor.
   const allowed = route => canOpenAccountPage(route, session.menu);
@@ -115,7 +115,7 @@ function Pawly() {
   else if (page === 'placas') body = <MyPlaques {...common} />;
   else if (page === 'alertas') body = <LostAlerts {...common} />;
   else if (accountPages.includes(page) || page === 'editar-perfil') body = <AccountSettings key={page} {...common} page={page} onFinished={finishAccountAction} onProfileSaved={onProfileSaved} />;
-  else if (infoPages.includes(page)) body = <Info page={page} />;
+  else if (infoPages.includes(page)) body = <Info page={page} api={publicApi} preview={preview} />;
   else if (['ACTIVIDAD', 'HISTORIAL', 'CITAS', 'detalle', 'nueva-actividad'].includes(page)) body = <Care {...common} page={page} petId={petId} setPetId={setPetId} allowed={allowed} />;
   else body = <Empty title="Esta sección no está disponible">Elige otra opción de tu cuenta.</Empty>;
 

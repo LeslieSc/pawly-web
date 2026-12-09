@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Icon, { PawlyMark } from '../components/Icon.jsx';
 import { Field, Form } from '../ui.jsx';
+import { LegalLinks } from '../components/LegalDocument.jsx';
 import { accountActions, confirmPassword, openSession, publicError, validateCredentials } from '../accountService.js';
 
 export function PasswordField({ name, label, autoComplete, minLength }) {
@@ -98,6 +99,7 @@ function AccountVerification({ api, signup, onFinished }) {
         <PasswordField name="confirmacion" label="Confirmar contraseña" autoComplete="new-password" minLength={8} />
       </>}
     </Form>}
+    {signup && !pending && <LegalLinks api={api} intro="Antes de crear tu cuenta, consulta los" />}
     {pending && <button type="button" className="outline" onClick={restart} disabled={resending}>Volver a empezar</button>}
     <p className="auth-alternate"><a href="#login">Volver a iniciar sesión</a></p>
   </>;
