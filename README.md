@@ -16,6 +16,7 @@ Abrir http://localhost:5173. En Windows se puede copiar el archivo desde el expl
 
 - `VITE_PREVIEW=true`: avance público con catálogo de razas y búsqueda; no requiere backend.
 - `VITE_PREVIEW=false` y `VITE_API_URL=http://localhost:4000/`: aplicación conectada a la API local. Primero iniciar los servicios en el repositorio separado [BDpawlyapp](https://github.com/Beca1804/BDpawlyapp).
+- `VITE_PREVIEW=false` y `VITE_API_URL=https://bdpawlyapp.onrender.com/`: aplicación conectada a la API de producción. Reinicia Vite tras cambiar `.env.local` y usa tu cuenta de Pawly. Los formularios de registro y guardado escribirán en producción.
 
 ## Qué funciona en el avance público
 
@@ -23,11 +24,23 @@ Inicio adaptable a móvil y escritorio, paleta de Pawly, catálogo de 18 razas c
 
 ## Qué funciona conectado al backend local
 
-Registro de cuentas, login, cierre con revocación de sesión, menú recibido de Neo4j, consulta y creación de mascotas, registro y consulta de actividad, lectura de historial médico, vacunas y citas. Usuarios se muestra según los permisos administrativos. El token permanece en memoria, por lo que recargar requiere iniciar sesión otra vez.
+Con un backend que incluya las operaciones GraphQL de cuenta, la web admite registro con verificación de correo, inicio y cierre de sesión, edición de perfil, cambio de correo y cambio y recuperación de contraseña. El portal recibe el menú de Neo4j y permite consultar y crear mascotas, registrar y consultar actividad, y leer historial médico, vacunas y citas. Usuarios se muestra según los permisos administrativos. El token permanece en memoria, por lo que recargar requiere iniciar sesión otra vez.
+
+En modo conectado, el catálogo web y el formulario de alta de mascotas consultan `listarRazas`. La pantalla Explorar de Android usa su propio catálogo incluido en la aplicación, mientras que su selector para registrar mascotas también consulta `listarRazas`.
 
 ## Qué sigue en construcción
 
-Conexión del sitio público con una API y bases alojadas en la nube; acceso a cuentas desde el despliegue público; GPS y pasos automáticos, fotografías, edición de perfiles, formularios de vacunas y citas, notificaciones y comunidad. El avance publicado muestra el catálogo. Los botones Entrar, Crear cuenta y Empezar juntos permanecen visibles; al pulsarlos se informa que el servicio no está disponible, sin pedir credenciales ni simular una sesión.
+GPS y pasos automáticos, carga de fotografías, gestión de otras sesiones, formularios de vacunas y citas, notificaciones y comunidad. En modo avance, el sitio muestra el catálogo estático. Los botones Entrar, Crear cuenta y Empezar juntos muestran un aviso de servicio.
+
+## Placa QR de Android
+
+La ruta `/p/<publicId>` de Pawly Web muestra la ficha dentro de React. Consulta `publicDogId` en el backend configurado en `VITE_API_URL`. La consulta funciona sin cuenta y solo devuelve el nombre, la foto autorizada, el estado de extravío y los enlaces de contacto autorizados. Devuelve `null` si se desactiva la publicación o la placa no existe.
+
+Render reescribe `/p/*` a `index.html` y conserva la URL pública `https://pawly-web.onrender.com/p/<publicId>`. Los QR existentes siguen funcionando en el origen que llevan impreso. Para activar los enlaces nuevos:
+
+1. Despliega el backend y verifica que su API GraphQL responda a `publicDogId` sin sesión.
+2. Despliega Pawly Web y abre `/p/<publicId>` con una placa publicada. Comprueba los canales de contacto autorizados, el aviso de extravío y la retirada de datos al despublicar.
+3. Tras comprobar la ruta web, configura `PAWLY_PUBLIC_URL=https://pawly-web.onrender.com` en el **backend** de Render. Android usa `urlPublica` de Dog ID para los QR que genera. Conserva la ruta HTML del backend para las placas ya impresas.
 
 ## Pruebas y compilación
 
@@ -41,7 +54,7 @@ npm run preview
 
 ## Render
 
-Static Site, raíz del repositorio, comando `npm ci && npm run build`, directorio de publicación `dist`, variable `VITE_PREVIEW=true`. La configuración también está en `render.yaml`. Sitio publicado: https://pawly-web.onrender.com
+`render.yaml` prepara un Static Site con `npm ci && npm run build`, directorio de publicación `dist`, `VITE_PREVIEW=false` y `VITE_API_URL=https://bdpawlyapp.onrender.com/`. El despliegue automático está desactivado. El sitio publicado sigue mostrando el avance hasta que se despliegue esta configuración: https://pawly-web.onrender.com
 
 Repositorio: https://github.com/LeslieSc/pawly-web
 
@@ -49,6 +62,6 @@ Las variables se leen con `import.meta.env.VITE_...`. Son públicas: nunca coloc
 
 ## Organización
 
-`src/main.jsx` monta React. `App.jsx` administra sesión y navegación; `views.jsx` reúne las pantallas; `ui.jsx` contiene componentes y el hook de consultas; `api.js` conecta GraphQL; `catalog.js` lee el catálogo público. Las consultas descartan resultados cuando se abandona una pantalla.
+`src/main.jsx` monta React y el tema. `App.jsx` coordina la sesión, los permisos de navegación y las rutas del sitio. `layouts.jsx` y `components/` reúnen la navegación y los controles compartidos. `pages/` separa la portada, los formularios, el portal, los cuidados y el panel administrativo. `api.js` conecta GraphQL, `accountService.js` define las operaciones de cuenta y `catalog.js` lee el catálogo público. `PublicDogId.jsx` conserva la ruta de las placas independiente de la sesión.
 
 Paleta: `#B82799`, `#27B8B3`, `#B89F27`, `#633659` y `#283838`.
